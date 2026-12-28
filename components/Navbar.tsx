@@ -3,6 +3,7 @@
 import React from "react";
 import { Box, chakra, Flex, Link } from "@chakra-ui/react";
 
+import { projectCount } from "./Projects";
 import {
   AboutIcon,
   ChevronLeftIcon,
@@ -14,11 +15,26 @@ import {
   PublicationIcon,
 } from "./ui/icons";
 
+interface Section {
+  id: string;
+  label: string;
+  short: string;
+  Icon: React.ElementType;
+  // Shown as a badge on the icon
+  badge?: number;
+}
+
 // `short` is used on phones, where six tabs share the width
-const sections = [
+const sections: Section[] = [
   { id: "profile", label: "Home", short: "Home", Icon: HomeIcon },
   { id: "about", label: "About", short: "About", Icon: AboutIcon },
-  { id: "projects", label: "Projects", short: "Projects", Icon: CodeIcon },
+  {
+    id: "projects",
+    label: "Projects",
+    short: "Projects",
+    Icon: CodeIcon,
+    badge: projectCount,
+  },
   { id: "experiences", label: "Experience", short: "Work", Icon: ExperienceIcon },
   { id: "publications", label: "Publication", short: "Paper", Icon: PublicationIcon },
   { id: "hobbies", label: "Hobbies", short: "Hobby", Icon: HobbyIcon },
@@ -102,7 +118,7 @@ const Navbar = ({ active, index, count, onStep }: NavbarProps) => {
           <ChevronLeftIcon aria-hidden="true" />
         </StepButton>
         <Flex as="ul" listStyleType="none" flex="1" minW="0">
-          {sections.map(({ id, label, short, Icon }) => {
+          {sections.map(({ id, label, short, Icon, badge }) => {
             const isActive = id === active;
             return (
               <Box
@@ -116,7 +132,7 @@ const Navbar = ({ active, index, count, onStep }: NavbarProps) => {
               >
                 <Link
                   href={`#${id}`}
-                  aria-label={label}
+                  aria-label={badge ? `${label} (${badge})` : label}
                   aria-current={isActive ? "true" : undefined}
                   display="flex"
                   flexDirection={{ base: "column", md: "row" }}
@@ -144,8 +160,34 @@ const Navbar = ({ active, index, count, onStep }: NavbarProps) => {
                     borderRadius: "full",
                   }}
                 >
-                  <Box as="span" fontSize="lg" aria-hidden="true">
+                  <Box
+                    as="span"
+                    position="relative"
+                    fontSize="lg"
+                    // Keeps the badge clear of the label beside it
+                    mr={{ md: badge ? "1.5" : "0" }}
+                    aria-hidden="true"
+                  >
                     <Icon />
+                    {badge && (
+                      <Box
+                        as="span"
+                        position="absolute"
+                        top={{ base: "-8px", md: "-9px" }}
+                        right="-12px"
+                        minW="16px"
+                        px="1"
+                        borderRadius="full"
+                        bg="accent"
+                        color="fg"
+                        fontSize="0.625rem"
+                        fontWeight="800"
+                        lineHeight="16px"
+                        textAlign="center"
+                      >
+                        {badge}
+                      </Box>
+                    )}
                   </Box>
                   <Box as="span" hideFrom="md">
                     {short}

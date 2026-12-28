@@ -1,13 +1,10 @@
-import React, { ReactNode } from "react";
+import React from "react";
 
 import Image from "next/image";
 
 import {
   Box,
-  Container,
   Flex,
-  Grid,
-  Heading,
   Stack,
   Text,
 } from "@chakra-ui/react";
@@ -16,193 +13,181 @@ import Expertise from "./Expertise";
 
 import SectionHeader from "./ui/SectionHeader";
 
-import { CardCorners, Sparkle } from "./ui/Ornaments";
+import { gridPaper, shortWindow } from "./ui/TabCard";
 
-// A titled part of the section, opened by a starred eyebrow
-const Part = ({ title, children }: { title: string; children: ReactNode }) => (
-  <Box as="section" pt="8">
-    <Flex align="center" gap="3" mb="6" textStyle="eyebrow">
-      <Sparkle size={8} />
-      <Heading as="h3" textStyle="eyebrow" fontSize="xs" letterSpacing="caps">
-        {title}
-      </Heading>
-    </Flex>
-    {children}
+// The home slide mirrored: from `md` up the picture fills the left and a
+// slanted sheet of paper on the right holds the introduction. Below `md` the
+// picture runs edge to edge between the title and the text.
+const paperWidth = { md: "50%", lg: "46%" };
+const paperEdge = "polygon(11% 0, 100% 0, 100% 100%, 0 100%)";
+
+// Placed by the "Zzz", which ends 1285 of 1457 across the picture, so that it
+// always clears the paper. As on the home slide, an orange strip runs below,
+// behind the tab bar.
+const Art = () => (
+  <Box
+    position="absolute"
+    top="0"
+    left={{
+      base: "0",
+      md: "calc(50cqw - var(--art-h) * 1285 / 704)",
+      lg: "calc(54cqw - var(--art-h) * 1285 / 704)",
+    }}
+    w={{ base: "100%", md: "calc(var(--art-h) * 1457 / 704)" }}
+    h={{ base: "100%", md: "var(--art-h)" }}
+    borderColor="brand"
+    borderBottomWidth="4px"
+    borderTopWidth={{ base: "4px", md: "0" }}
+    css={{
+      "--art-h": "max(86cqh, 30cqw)",
+      "& img": { objectFit: "cover", objectPosition: "72% 50%" },
+    }}
+  >
+    <Image
+      src="/about-nap.jpg"
+      alt="Mario Nursalim as an anime character, asleep on a pillow at his desk"
+      fill
+      sizes="(min-width: 60rem) 115vw, 130vw"
+      quality={90}
+    />
   </Box>
 );
 
-// The duck on a card, with a second card fanned out behind it
-const DuckCard = () => (
-  <Box
-    position="relative"
-    w="min(100%, 340px)"
-    mx={{ base: "auto", md: "0" }}
-    transform={{ md: "rotate(-2deg)" }}
-  >
+const Paper = () => (
+  <>
     <Box
       aria-hidden="true"
+      hideBelow="md"
       position="absolute"
-      inset="0"
-      transform="rotate(6deg) translate(10px, 6px)"
-      borderRadius="22px"
-      borderColor="brandLine"
-      backgroundImage="repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 10px), linear-gradient(#ec7430, #ec7430)"
+      insetY="0"
+      right="12px"
+      w={paperWidth}
+      bg="accent"
+      clipPath={paperEdge}
     />
     <Box
-      as="figure"
-      position="relative"
-      p="2.5"
-      borderRadius="22px"
-      borderWidth="4px"
-      borderColor="brand"
+      aria-hidden="true"
+      hideBelow="md"
+      position="absolute"
+      insetY="0"
+      right="0"
+      w={paperWidth}
       bg="surface"
-      boxShadow="card"
-    >
-      <Box
-        position="relative"
-        aspectRatio="4 / 5"
-        overflow="hidden"
-        borderRadius="14px"
-      >
-        <Image
-          src="/the_hermit.png"
-          alt="A rubber duck keycap sitting on a keyboard"
-          fill
-          sizes="(min-width: 60rem) 340px, 90vw"
-          style={{
-            objectFit: "cover",
-            objectPosition: "55% 35%",
-          }}
-        />
-        <Box
-          position="absolute"
-          inset="2"
-          borderRadius="10px"
-          borderWidth="1px"
-          borderColor="rgba(234, 240, 253, 0.3)"
-          pointerEvents="none"
-        />
-      </Box>
-      <Flex
-        as="figcaption"
-        align="center"
-        justify="center"
-        gap="3"
-        pt="4"
-        pb="3"
-        color="brandHi"
-      >
-        <Sparkle size={9} />
-        <Text
-          fontFamily="label"
-          fontSize="sm"
-          fontWeight="600"
-                    color="fg"
-        >
-          The Rubber Duck
-        </Text>
-        <Sparkle size={9} />
-      </Flex>
-    </Box>
-  </Box>
+      bgImage={gridPaper}
+      bgSize="18px 18px"
+      clipPath={paperEdge}
+    />
+  </>
 );
 
-const About = () => {
-  return (
-    <Box as="section" my="auto" pt="var(--section-gap)" pb="var(--bar-space)">
-      <Container>
-        <Box mb={{ base: "8", md: "4" }}>
-          <SectionHeader lesson="01" title="About Me" />
-        </Box>
+// Space between the skill cards and the tab bar, more of it in taller windows
+const cardLift = "clamp(22px, 16svh - 82px, 60px)";
 
-        {/* The duck card beside the introduction */}
-        <Grid
-          templateColumns={{ base: "1fr", md: "auto 1fr" }}
-          gap={{ base: "12", md: "16", lg: "24" }}
-          alignItems="center"
-        >
-          <Stack gap="6" maxW="38rem">
-            <Text
-              fontFamily="heading"
-              fontSize={{ base: "2xl", md: "3xl" }}
-              fontWeight="800"
-              lineHeight="1.35"
-              letterSpacing="tight"
-              color="fg"
-              textWrap="balance"
-            >
-              I&apos;m Mario Nursalim. Most people call me Mario or Mar, though
-              a few somehow ended up calling me{" "}
-              <Box as="span" color="brandHi">
-                io
-              </Box>{" "}
-              (yo).
-            </Text>
-            <Text textStyle="lead">
-              I&apos;m an application developer at PT Mayora Indah Tbk. This is
-              where I spend most of my time building things, solving problems,
-              breaking things, fixing them, and occasionally wondering things.
-            </Text>
-            <Text color="fg2">
-              I like figuring out how things work, building things that actually
-              make sense, and turning &ldquo;why the hell is this broken?&rdquo;
-              into something I can learn from.
-            </Text>
-          </Stack>
-
-          <Box w={{ md: "280px", lg: "340px" }}>
-            <DuckCard />
-          </Box>
-        </Grid>
-
-        {/* Skills, then schooling, each running the full width */}
-        <Stack gap="14" mt={{ base: "6", md: "4" }}>
-          <Part title="Field of expertise">
-            <Expertise />
-          </Part>
-
-          <Part title="Education">
-            <Flex
-              layerStyle="card"
-              overflow="hidden"
-              direction={{ base: "column", sm: "row" }}
-              align={{ base: "flex-start", sm: "center" }}
-              gap={{ base: "5", sm: "10", md: "14" }}
-              p={{ base: "6", sm: "8" }}
-            >
-              <CardCorners inset="16px" />
-              <Box flexShrink={0}>
-                <Text
-                  aria-hidden="true"
-                  fontFamily="heading"
-                  fontWeight="900"
-                  fontSize="clamp(3.5rem, 6vw, 5.5rem)"
-                  lineHeight="1.2"
-                  letterSpacing="tighter"
-                  color="brandHi"
-                >
-                  3.84
-                </Text>
-                <Text textStyle="eyebrow" mt="2">
-                  GPA
-                </Text>
-              </Box>
-              <Stack gap="2" maxW="40rem">
-                <Heading as="h4" size="card">
-                  Bina Nusantara University
-                </Heading>
-                <Text>
-                  Computer Science graduate with a 3.84 GPA, with a background
-                  in AI and Web Development. Took me 3.5 years to finish
-                  college.
-                </Text>
-              </Stack>
-            </Flex>
-          </Part>
-        </Stack>
-      </Container>
+const About = () => (
+  <Flex
+    as="section"
+    flexShrink={0}
+    position="relative"
+    direction="column"
+    justify="center"
+    align={{ md: "flex-end" }}
+    gap={{ base: "4", md: "0" }}
+    minH={{ md: "100svh" }}
+    px={{ base: "var(--gutter)", md: "0" }}
+    pt={{ base: "var(--section-gap)", md: "0" }}
+    pb={{ base: "var(--bar-space)", md: "0" }}
+    overflow="hidden"
+  >
+    <Box
+      order={{ base: 2, md: 0 }}
+      position={{ base: "relative", md: "absolute" }}
+      inset={{ md: "0" }}
+      h={{ base: "clamp(150px, 44vw, 420px)", md: "auto" }}
+      mx={{ base: "calc(var(--gutter) * -1)", md: "0" }}
+      overflow="hidden"
+      bg="accent"
+      css={{ containerType: "size" }}
+    >
+      <Art />
+      <Paper />
     </Box>
-  );
-};
+
+    {/* Below `md` the title and the text sit above and below the picture */}
+    <Box
+      display={{ base: "contents", md: "block" }}
+      position="relative"
+      w={paperWidth}
+      pt="6"
+      // Leaves room for the skill cards and the tab bar
+      pb={{
+        md: `calc(308px + ${cardLift})`,
+        lg: `calc(240px + ${cardLift})`,
+        "2xl": `calc(250px + ${cardLift})`,
+      }}
+      css={{ [shortWindow]: { paddingTop: "14px" } }}
+      pl="clamp(64px, 6.5vw, 130px)"
+      // From `xl` up the contact buttons stand along the right edge
+      pr={{ md: "40px", xl: "136px" }}
+    >
+      <Box order={{ base: 1, md: 0 }}>
+        <SectionHeader lesson="01" title="About Me" />
+      </Box>
+      <Stack
+        order={{ base: 3, md: 0 }}
+        gap={{ base: "4", md: "3", lg: "4" }}
+        mt={{ md: "5" }}
+        maxW="36rem"
+        fontSize={{ base: "sm", lg: "md" }}
+        lineHeight="1.55"
+        css={{
+          [shortWindow]: {
+            gap: "8px",
+            fontSize: { base: "14px", lg: "15px" },
+            marginTop: "10px",
+          },
+        }}
+      >
+        <Text
+          fontFamily="heading"
+          fontSize={{ base: "xl", sm: "2xl", md: "xl", "2xl": "2xl" }}
+          fontWeight="800"
+          lineHeight="1.35"
+          letterSpacing="tight"
+          color="fg"
+        >
+          I&apos;m Mario Nursalim. Most people call me Mario or Mar, though a
+          few somehow ended up calling me{" "}
+          <Box as="span" color="brandHi">
+            io
+          </Box>{" "}
+          (yo).
+        </Text>
+        <Text>
+          I&apos;m an application developer at PT Mayora Indah Tbk. This is
+          where I spend most of my time building things, solving problems,
+          breaking things, fixing them, and occasionally wondering things.
+        </Text>
+        <Text>
+          I like figuring out how things work, building things that actually
+          make sense, and turning &ldquo;why the hell is this broken?&rdquo;
+          into something I can learn from.
+        </Text>
+      </Stack>
+    </Box>
+
+    {/* Across the whole window, over the foot of the picture */}
+    <Expertise
+      order={{ base: 4, md: 0 }}
+      position={{ md: "absolute" }}
+      bottom={`calc(92px + ${cardLift})`}
+      left="0"
+      right="0"
+      mx={{ md: "auto" }}
+      w="100%"
+      maxW="1520px"
+      px={{ md: "var(--gutter)" }}
+    />
+  </Flex>
+);
 
 export default About;

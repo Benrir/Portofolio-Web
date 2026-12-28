@@ -6,7 +6,9 @@ import { Box, chakra, Flex, Heading, Link, Text } from "@chakra-ui/react";
 import { projectCount, scrollToWork } from "./Projects";
 import { skills } from "./skills";
 import { Star } from "./ui/Ornaments";
+import { PaintedLetter, PaintedLetters } from "./ui/PaintedLetters";
 import Socials from "./ui/Socials";
+import { CardTab, gridPaper, shortWindow, tabCard } from "./ui/TabCard";
 import {
   CodeIcon,
   GemIcon,
@@ -17,31 +19,14 @@ import {
 // fills the rest. Below `md` the same pieces stack.
 const paperWidth = "clamp(340px, 32vw, 520px)";
 
-// Windows too short for the whole panel get a tighter one
-const shortWindow = "@media (min-width: 60rem) and (max-height: 780px)";
-
-const gridPaper =
-  "linear-gradient(rgba(31, 29, 28, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 29, 28, 0.09) 1px, transparent 1px)";
-
 // White lettering with a thick black edge, like a sticker
 const stickerText = {
   color: "white",
   css: { WebkitTextStroke: "6px #1f1d1c", paintOrder: "stroke fill" },
 } as const;
 
-// The word painted down the collage, one letter at a time. Each glyph is drawn
-// in a 36 x 38 box and placed by its center, in the picture's own pixels.
-const glyphs: Record<string, string> = {
-  P: "M0 38V0H34V21H0",
-  O: "M0 0H36V38H0Z",
-  R: "M0 38V0H34V21H0M15 21L35 38",
-  T: "M0 0H36M18 0V38",
-  F: "M35 0H0V38M0 19H28",
-  L: "M0 0V38H34",
-  I: "M3 0H33M18 0V38M3 38H33",
-};
-
-const lettering: [glyph: string, x: number, y: number, turn: number][] = [
+// The word painted down the collage, placed in the picture's own pixels
+const lettering: PaintedLetter[] = [
   ["P", 990, 96, -12],
   ["O", 1004, 151, 8],
   ["R", 1012, 206, -6],
@@ -63,25 +48,8 @@ const Lettering = () => (
     inset="0"
     w="100%"
     h="100%"
-    fill="none"
-    strokeWidth="11"
-    strokeLinecap="square"
   >
-    {["#f2cc8c", "#ec6a22"].map((color, layer) => (
-      <g
-        key={color}
-        stroke={color}
-        transform={layer === 0 ? "translate(5 8)" : undefined}
-      >
-        {lettering.map(([glyph, x, y, turn], i) => (
-          <path
-            key={i}
-            d={glyphs[glyph]}
-            transform={`translate(${x} ${y}) rotate(${turn}) translate(-18 -19)`}
-          />
-        ))}
-      </g>
-    ))}
+    <PaintedLetters letters={lettering} />
   </chakra.svg>
 );
 
@@ -270,41 +238,6 @@ const PlayerPanel = () => (
       />
     </Flex>
   </Box>
-);
-
-// A white card with its title on a tab over the top edge
-const tabCard = {
-  position: "relative",
-  mt: "4",
-  px: "4",
-  pt: "6",
-  pb: "4",
-  css: { [shortWindow]: { paddingTop: "18px", paddingBottom: "8px" } },
-  borderRadius: "20px",
-  borderWidth: "4px",
-  borderColor: "brand",
-  bg: "surface",
-  boxShadow: "-4px 7px 0 {colors.accent}",
-  transform: { md: "rotate(-2deg)" },
-} as const;
-
-const CardTab = ({ children }: { children: ReactNode }) => (
-  <Text
-    position="absolute"
-    top="-4"
-    left="50%"
-    transform="translateX(-50%)"
-    px="6"
-    borderRadius="10px 10px 4px 4px"
-    bg="brand"
-    color="white"
-    fontSize="sm"
-    fontWeight="800"
-    lineHeight="28px"
-    whiteSpace="nowrap"
-  >
-    {children}
-  </Text>
 );
 
 const Education = () => (

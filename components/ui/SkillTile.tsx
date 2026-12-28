@@ -6,11 +6,12 @@ import type { Skill } from "../skills";
 // The full-size tile used in Field of Expertise, and a compact one for the
 // stack row on each project card
 const sizes = {
+  // From `lg` up, sized so that all 17 fit across the window in one line
   md: {
-    item: { base: "66px", sm: "76px", md: "68px", lg: "76px" },
-    tile: { base: "56px", sm: "68px", md: "60px", lg: "68px" },
-    icon: { base: "26px", sm: "32px", md: "28px", lg: "32px" },
-    radius: "18px",
+    item: { base: "66px", md: "60px", lg: "58px", xl: "66px", "2xl": "73px" },
+    tile: { base: "52px", md: "44px", xl: "50px", "2xl": "56px" },
+    icon: { base: "26px", md: "22px", xl: "26px", "2xl": "28px" },
+    radius: "14px",
   },
   sm: {
     item: "60px",
@@ -29,7 +30,7 @@ const SkillTile = ({
 }: Skill & { size?: keyof typeof sizes }) => {
   const s = sizes[size];
   return (
-    <Flex as="li" direction="column" align="center" gap="2" w={s.item}>
+    <Flex as="li" direction="column" align="center" gap="1.5" w={s.item}>
       <Flex
         aria-hidden="true"
         align="center"
@@ -46,7 +47,12 @@ const SkillTile = ({
       >
         <Icon />
       </Flex>
-      <Text fontSize="xs" color="fg2" textAlign="center" lineHeight="1.3">
+      <Text
+        fontSize={size === "md" ? { base: "xs", md: "0.6875rem", xl: "xs" } : "xs"}
+        color="fg2"
+        textAlign="center"
+        lineHeight="1.3"
+      >
         {name}
       </Text>
     </Flex>
