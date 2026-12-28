@@ -755,6 +755,8 @@ const CountSticker = ({
     position="relative"
     py={{ base: "2.5", xl: "3" }}
     {...sticker}
+    // Only the black outline, without the orange shadow
+    boxShadow="0 0 0 4px {colors.brand}"
     // Orange while its projects are in the picture, cream otherwise
     bgImage={
       active
