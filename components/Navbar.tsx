@@ -108,7 +108,6 @@ const Navbar = ({ active, index, count, onStep }: NavbarProps) => {
         borderWidth="4px"
         borderColor="brand"
         bg="surface"
-        boxShadow="0 6px 0 {colors.accent}"
       >
         <StepButton
           label="Previous slide"

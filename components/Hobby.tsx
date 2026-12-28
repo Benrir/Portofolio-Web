@@ -53,7 +53,6 @@ const HobbyCarousel = () => {
       <Container>
         <Box mb={{ base: "10", md: "14" }}>
           <SectionHeader
-            lesson="05"
             id="hobby-title"
             title="Games, Manga, Music, Art, & Etc."
           >
@@ -87,12 +86,11 @@ const HobbyCarousel = () => {
                   bg={isActive ? "accent" : "surface"}
                   color="fg"
                   cursor="pointer"
-                  boxShadow={isActive ? "lift" : "card"}
                   transform={isActive ? "translateY(-8px)" : "none"}
-                  transitionProperty="transform, box-shadow, background-color"
+                  transitionProperty="transform, background-color"
                   transitionDuration="long"
                   transitionTimingFunction="out"
-                  _hover={{ boxShadow: "lift" }}
+                  _hover={{ transform: isActive ? "translateY(-8px)" : "translateY(-4px)" }}
                   _focusVisible={{
                     outline: "2px solid",
                     outlineColor: "brandHi",

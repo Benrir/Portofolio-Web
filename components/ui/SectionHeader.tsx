@@ -1,37 +1,25 @@
 import React, { ReactNode } from "react";
-import { Box, Heading, Stack, Text } from "@chakra-ui/react";
+import { Heading, Stack, Text } from "@chakra-ui/react";
 
 import { SocialsRow } from "./Socials";
 
-// Each section opens with a tilted lesson tag, numbered on from the hero's.
+// The title that opens each section, with the contact buttons beside it, or
+// above it on phones, where the longer titles need the full width.
 interface SectionHeaderProps {
-  lesson: string;
   title: ReactNode;
   id?: string;
   children?: ReactNode;
 }
 
-const SectionHeader = ({ lesson, title, id, children }: SectionHeaderProps) => {
+const SectionHeader = ({ title, id, children }: SectionHeaderProps) => {
   return (
     <Stack gap="4" position="relative">
-      <SocialsRow hideFrom="xl" position="absolute" top="-1" right="1" />
-      <Box>
-        <Text
-          as="span"
-          display="inline-block"
-          px="4"
-          borderRadius="full"
-          bg="brand"
-          color="white"
-          fontSize="sm"
-          fontWeight="800"
-          lineHeight="30px"
-          transform="rotate(-3deg)"
-          boxShadow="0 4px 0 {colors.accent}"
-        >
-          Lesson:{lesson}
-        </Text>
-      </Box>
+      <SocialsRow
+        hideFrom="xl"
+        position={{ md: "absolute" }}
+        top="1"
+        right="1"
+      />
       <Heading as="h2" id={id}>
         {title}
       </Heading>

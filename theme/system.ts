@@ -151,11 +151,6 @@ const config = defineConfig({
           value:
             "0 6px 0 #ec7430",
         },
-        card: { value: "0 7px 0 #ec7430" },
-        lift: {
-          value:
-            "0 12px 0 #ec7430",
-        },
       },
       durations: {
         short: { value: "200ms" },
@@ -200,7 +195,6 @@ const config = defineConfig({
           borderWidth: "4px",
           borderColor: "brand",
           borderRadius: "card",
-          boxShadow: "card",
         },
       },
     },

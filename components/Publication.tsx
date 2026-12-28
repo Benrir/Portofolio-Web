@@ -93,7 +93,6 @@ const Details: React.FC<DetailsProps> = ({
         borderWidth="1px"
         borderColor="line"
         transform={{ md: "rotate(1.5deg)" }}
-        boxShadow="card"
       >
         <Box asChild w="100%" h="auto" borderRadius="inner">
           <Image
@@ -115,7 +114,6 @@ const Publication = () => {
       <Container>
         <Box mb={{ base: "10", md: "14" }}>
           <SectionHeader
-            lesson="04"
             title="Publications"
           />
         </Box>

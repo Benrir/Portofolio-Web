@@ -61,3 +61,17 @@ export const Star = ({ size = 32 }: { size?: number }) => (
     <path d="M12 2.5L14.9 8.6L21.5 9.5L16.7 14.1L17.9 20.7L12 17.5L6.1 20.7L7.3 14.1L2.5 9.5L9.1 8.6Z" />
   </svg>
 );
+
+// The tilted, striped buttons: Download CV and the project counts
+export const sticker = {
+  borderRadius: "28px",
+  borderWidth: "5px",
+  borderColor: "white",
+  boxShadow: "0 0 0 4px {colors.brand}, 0 8px 0 4px {colors.accent}",
+} as const;
+
+// White lettering with a thick black edge, like a sticker
+export const stickerText = {
+  color: "white",
+  css: { WebkitTextStroke: "6px #1f1d1c", paintOrder: "stroke fill" },
+} as const;

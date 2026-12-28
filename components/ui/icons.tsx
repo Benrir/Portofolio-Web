@@ -4,6 +4,7 @@
 // so server components can render them.
 export {
   FaArrowRight as ArrowRightIcon,
+  FaHandPointer as PointerIcon,
   FaChevronLeft as ChevronLeftIcon,
   FaChevronRight as ChevronRightIcon,
   FaCode as CodeIcon,

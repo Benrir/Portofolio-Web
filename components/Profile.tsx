@@ -3,12 +3,19 @@ import Image from "next/image";
 import React, { ReactNode } from "react";
 import { Box, chakra, Flex, Heading, Link, Text } from "@chakra-ui/react";
 
-import { projectCount, scrollToWork } from "./Projects";
+import { projectCount, showWork } from "./Projects";
 import { skills } from "./skills";
-import { Star } from "./ui/Ornaments";
+import { Star, sticker, stickerText } from "./ui/Ornaments";
 import { PaintedLetter, PaintedLetters } from "./ui/PaintedLetters";
 import Socials from "./ui/Socials";
-import { CardTab, gridPaper, shortWindow, tabCard } from "./ui/TabCard";
+import {
+  bubbleCard,
+  BubbleTail,
+  CardTab,
+  gridPaper,
+  shortWindow,
+  tabCard,
+} from "./ui/TabCard";
 import {
   CodeIcon,
   GemIcon,
@@ -18,12 +25,6 @@ import {
 // sheet of grid paper on the left holds the player panel, and the character
 // fills the rest. Below `md` the same pieces stack.
 const paperWidth = "clamp(340px, 32vw, 520px)";
-
-// White lettering with a thick black edge, like a sticker
-const stickerText = {
-  color: "white",
-  css: { WebkitTextStroke: "6px #1f1d1c", paintOrder: "stroke fill" },
-} as const;
 
 // The word painted down the collage, placed in the picture's own pixels
 const lettering: PaintedLetter[] = [
@@ -241,7 +242,9 @@ const PlayerPanel = () => (
 );
 
 const Education = () => (
-  <Box {...tabCard}>
+  // Lifted, with room below, for the tail to hang over the next card's edge
+  <Box {...tabCard} zIndex="1" mb={{ md: "3" }}>
+    <BubbleTail place="bottom" />
     <CardTab>Education</CardTab>
     <Flex align="center" gap="3">
       {/* The Indonesian name for a bachelor's degree */}
@@ -269,22 +272,10 @@ const Education = () => (
 const Workplace = () => (
   <Link
     href="#experiences"
-    position="relative"
-    display="flex"
-    flexDirection="column"
-    alignItems="stretch"
-    justifyContent="flex-end"
-    gap="0"
+    {...bubbleCard}
+    display="block"
     h={{ base: "140px", md: "clamp(104px, 18svh, 220px)" }}
     css={{ [shortWindow]: { height: "clamp(80px, 30svh - 118px, 112px)" } }}
-    overflow="hidden"
-    borderRadius="24px"
-    borderWidth="4px"
-    borderColor="brand"
-    bg="linear-gradient(225deg, {colors.accent} 32px, {colors.brandLight} 33px 58px, {colors.surface} 59px)"
-    color="fg"
-    boxShadow="-4px 7px 0 {colors.accent}"
-    transform={{ md: "rotate(-2deg)" }}
     transitionProperty="transform"
     transitionDuration="short"
     _hover={{
@@ -293,42 +284,49 @@ const Workplace = () => (
       textDecoration: "none",
     }}
   >
-    <Text
-      position="absolute"
-      top="0"
-      left="0"
-      px="4"
-      borderBottomRightRadius="14px"
-      bg="accent"
-      color="fg"
-      fontSize="sm"
-      fontWeight="800"
-      lineHeight="28px"
-    >
-      Now working at
-    </Text>
-    <Box position="relative" flex="1" minH="0" mt="9" mb="3" mx="4">
-      <Image
-        src="/mayora-logo.svg"
-        alt="PT Mayora Indah Tbk"
-        fill
-        style={{ objectFit: "contain" }}
-      />
-    </Box>
-    <Text
+    <Flex
+      direction="column"
       position="relative"
-      px="4"
-      py="1.5"
-      bg="brand"
-      color="white"
-      fontSize="sm"
-      fontWeight="700"
-      lineHeight="1.3"
-      // Already said under the name at the top of the panel
-      css={{ [shortWindow]: { display: "none" } }}
+      h="100%"
+      overflow="hidden"
+      borderRadius="25px"
     >
-      Application Developer
-    </Text>
+      <Text
+        position="absolute"
+        top="0"
+        left="0"
+        pl="5"
+        pr="4"
+        borderBottomRightRadius="14px"
+        bg="accent"
+        fontSize="sm"
+        fontWeight="800"
+        lineHeight="28px"
+      >
+        Now working at
+      </Text>
+      <Box position="relative" flex="1" minH="0" mt="9" mb="3" mx="5">
+        <Image
+          src="/mayora-logo.svg"
+          alt="PT Mayora Indah Tbk"
+          fill
+          style={{ objectFit: "contain" }}
+        />
+      </Box>
+      <Text
+        px="5"
+        py="1.5"
+        bg="brand"
+        color="white"
+        fontSize="sm"
+        fontWeight="700"
+        lineHeight="1.3"
+        // Already said under the name at the top of the panel
+        css={{ [shortWindow]: { display: "none" } }}
+      >
+        Application Developer
+      </Text>
+    </Flex>
   </Link>
 );
 
@@ -341,7 +339,7 @@ const notableWork = [
 const NotableWork = () => (
   <Link
     href="#projects"
-    onClick={scrollToWork}
+    onClick={showWork}
     {...tabCard}
     display="block"
     color="fg"
@@ -353,6 +351,7 @@ const NotableWork = () => (
       textDecoration: "none",
     }}
   >
+    <BubbleTail />
     <CardTab>Notable work</CardTab>
     <Flex align="center" gap="3">
       {/* The narrowest panel only has room for the names */}
@@ -473,11 +472,8 @@ const DownloadButton = () => (
     display="block"
     px={{ base: "7", lg: "10" }}
     py={{ base: "2", lg: "4" }}
-    borderRadius="28px"
-    borderWidth="5px"
-    borderColor="white"
+    {...sticker}
     bgImage="linear-gradient(115deg, #1f1d1c 0 12%, #ec7430 12% 78%, #ffffff 78% 88%, #f2cc8c 88%)"
-    boxShadow="0 0 0 4px {colors.brand}, 0 8px 0 4px {colors.accent}"
     transform="rotate(-5deg)"
     textAlign="center"
     transitionProperty="transform"
@@ -577,7 +573,7 @@ const Profile = () => {
         <Flex
           order={{ base: 3, md: 0 }}
           direction="column"
-          gap={{ base: "6", md: "clamp(14px, 3svh, 36px)" }}
+          gap={{ base: "8", md: "clamp(14px, 3svh, 36px)" }}
           css={{ [shortWindow]: { gap: "14px" } }}
         >
           <Education />

@@ -130,7 +130,7 @@ const About = () => (
       pr={{ md: "40px", xl: "136px" }}
     >
       <Box order={{ base: 1, md: 0 }}>
-        <SectionHeader lesson="01" title="About Me" />
+        <SectionHeader title="About Me" />
       </Box>
       <Stack
         order={{ base: 3, md: 0 }}

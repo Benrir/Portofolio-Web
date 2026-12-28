@@ -12,7 +12,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 
-import { scrollToWork } from "./Projects";
+import { showWork } from "./Projects";
 import SectionHeader from "./ui/SectionHeader";
 import { CardCorners } from "./ui/Ornaments";
 import { ArrowRightIcon } from "./ui/icons";
@@ -91,7 +91,7 @@ const CurrentStop = () => (
       </Box>
       <Box>
         <Button asChild variant="outline">
-          <a href="#projects" onClick={scrollToWork}>
+          <a href="#projects" onClick={showWork}>
             See my work projects
             <ArrowRightIcon aria-hidden="true" />
           </a>
@@ -107,7 +107,6 @@ const CurrentStop = () => (
       borderWidth="1px"
       borderColor="line"
       transform={{ md: "rotate(1.5deg)" }}
-      boxShadow="card"
     >
       <Box
         position="relative"
@@ -142,7 +141,7 @@ const StopCard = ({ label, badge, title, text, footer, open }: StopCardProps) =>
     layerStyle="card"
     direction="column"
     overflow="hidden"
-    {...(open && { borderStyle: "dashed", boxShadow: "none" })}
+    {...(open && { borderStyle: "dashed" })}
   >
     <Flex
       align="center"
@@ -187,7 +186,7 @@ const Experience = () => {
     <Box as="section" my="auto" pt="var(--section-gap)" pb="var(--bar-space)">
       <Container>
         <Box mb={{ base: "10", md: "8" }}>
-          <SectionHeader lesson="03" title="Experience">
+          <SectionHeader title="Experience">
             From intern to developer at PT Mayora Indah Tbk, one stop at a time.
           </SectionHeader>
         </Box>
