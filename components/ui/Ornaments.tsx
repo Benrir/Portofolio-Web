@@ -1,7 +1,7 @@
 import React from "react";
-import { Box, BoxProps, Flex, FlexProps } from "@chakra-ui/react";
+import { Box, BoxProps } from "@chakra-ui/react";
 
-// A four-point star, the deck's recurring mark.
+// A four-point star, a small recurring mark.
 export const Sparkle = ({ size = 12 }: { size?: number | string }) => (
   <svg
     width={size}
@@ -45,45 +45,19 @@ export const CardCorners = ({ inset = "12px", ...props }: BoxProps & { inset?: s
   );
 };
 
-// The back of a tarot card: a framed star over a field of fine lines.
-export const CardBack = (props: FlexProps) => (
-  <Flex
+// A puffy five-point star sticker, outlined in black
+export const Star = ({ size = 32 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="#ffffff"
+    stroke="#1f1d1c"
+    strokeWidth="2"
+    strokeLinejoin="round"
     aria-hidden="true"
-    position="relative"
-    align="center"
-    justify="center"
-    aspectRatio="5 / 8"
-    p="1.5"
-    borderRadius="10px"
-    borderWidth="1px"
-    borderColor="brandLine"
-    bg="brand"
-    boxShadow="0 18px 40px -16px rgba(37, 99, 235, 0.7)"
-    {...props}
+    focusable="false"
   >
-    <Flex
-      w="100%"
-      h="100%"
-      align="center"
-      justify="center"
-      borderRadius="6px"
-      borderWidth="1px"
-      borderColor="rgba(234, 240, 253, 0.45)"
-      backgroundImage="repeating-linear-gradient(45deg, rgba(234, 240, 253, 0.08) 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, rgba(234, 240, 253, 0.08) 0 1px, transparent 1px 7px)"
-      color="white"
-    >
-      <Flex
-        align="center"
-        justify="center"
-        w="55%"
-        aspectRatio="1"
-        borderRadius="full"
-        borderWidth="1px"
-        borderColor="rgba(234, 240, 253, 0.5)"
-        bg="brandHover"
-      >
-        <Sparkle size="45%" />
-      </Flex>
-    </Flex>
-  </Flex>
+    <path d="M12 2.5L14.9 8.6L21.5 9.5L16.7 14.1L17.9 20.7L12 17.5L6.1 20.7L7.3 14.1L2.5 9.5L9.1 8.6Z" />
+  </svg>
 );

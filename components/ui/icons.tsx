@@ -4,8 +4,20 @@
 // so server components can render them.
 export {
   FaArrowRight as ArrowRightIcon,
-  FaArrowUp as ArrowUpIcon,
+  FaChevronLeft as ChevronLeftIcon,
+  FaChevronRight as ChevronRightIcon,
+  FaCode as CodeIcon,
+  FaDatabase as DatabaseIcon,
+  FaLayerGroup as FrameworkIcon,
+  FaWrench as ToolIcon,
+  FaXmark as CloseIcon,
+  FaGamepad as HobbyIcon,
+  FaGem as GemIcon,
   FaGithub as GithubIcon,
+  FaBookOpen as PublicationIcon,
+  FaBriefcase as ExperienceIcon,
+  FaHouse as HomeIcon,
+  FaUser as AboutIcon,
   FaLinkedinIn as LinkedinIcon,
   FaWhatsapp as WhatsappIcon,
 } from "react-icons/fa6";

@@ -42,7 +42,7 @@ const SkillTile = ({
         fontSize={s.icon}
         borderWidth={bg ? "0" : "1px"}
         borderColor="line"
-        boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px -12px rgba(0, 0, 0, 0.8)"
+        boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 rgba(24, 24, 24, 0.2)"
       >
         <Icon />
       </Flex>

@@ -38,7 +38,7 @@ export const skills = {
     color: "#1a1a1a",
     bg: "#f7df1e",
   },
-  SQL: { name: "SQL", Icon: SqlIcon, color: "#7fb2ff" },
+  SQL: { name: "SQL", Icon: SqlIcon, color: "#b0440d" },
   TypeScript: {
     name: "TypeScript",
     Icon: TypescriptIcon,
@@ -49,7 +49,7 @@ export const skills = {
   Python: { name: "Python", Icon: PythonIcon, color: "#ffd43b", bg: "#306998" },
   Flutter: { name: "Flutter", Icon: FlutterIcon, color: "#54c5f8" },
   React: { name: "React", Icon: ReactIcon, color: "#61dafb", bg: "#20232a" },
-  "Next.js": { name: "Next.js", Icon: NextIcon, color: "#000000", bg: "#eaf0fd" },
+  "Next.js": { name: "Next.js", Icon: NextIcon, color: "#ffffff", bg: "#000000" },
   "Node.js": { name: "Node.js", Icon: NodeIcon, color: "#6cc24a" },
   PostgreSQL: {
     name: "PostgreSQL",
@@ -61,7 +61,7 @@ export const skills = {
   MySQL: { name: "MySQL", Icon: MysqlIcon, color: "#f29111", bg: "#00546b" },
   DBeaver: { name: "DBeaver", Icon: DbeaverIcon, color: "#c8a27a" },
   Postman: { name: "Postman", Icon: PostmanIcon, color: "#ffffff", bg: "#ff6c37" },
-  GitHub: { name: "GitHub", Icon: GithubBrandIcon, color: "#eaf0fd" },
+  GitHub: { name: "GitHub", Icon: GithubBrandIcon, color: "#181717" },
   Figma: { name: "Figma", Icon: FigmaIcon, color: "#ffffff", bg: "#1e1e1e" },
 } satisfies Record<string, Skill>;
 

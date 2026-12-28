@@ -13,7 +13,6 @@ import {
 } from "@chakra-ui/react";
 
 import Expertise from "./Expertise";
-import Projects from "./Projects";
 
 import SectionHeader from "./ui/SectionHeader";
 
@@ -32,7 +31,7 @@ const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   </Box>
 );
 
-// The duck as card 0 of the deck, with a second card fanned out behind it
+// The duck on a card, with a second card fanned out behind it
 const DuckCard = () => (
   <Box
     position="relative"
@@ -47,17 +46,17 @@ const DuckCard = () => (
       transform="rotate(6deg) translate(10px, 6px)"
       borderRadius="22px"
       borderColor="brandLine"
-      backgroundImage="repeating-linear-gradient(45deg, rgba(127, 178, 255, 0.07) 0 1px, transparent 1px 8px), linear-gradient(160deg, rgba(37, 99, 235, 0.4), rgba(11, 18, 33, 0.9) 70%)"
+      backgroundImage="repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 10px), linear-gradient(#ec7430, #ec7430)"
     />
     <Box
       as="figure"
       position="relative"
       p="2.5"
       borderRadius="22px"
-      borderWidth="1px"
-      borderColor="brandLine"
+      borderWidth="4px"
+      borderColor="brand"
       bg="surface"
-      boxShadow="0 40px 80px -30px rgba(0, 0, 0, 0.85), 0 0 60px -20px rgba(37, 99, 235, 0.45)"
+      boxShadow="card"
     >
       <Box
         position="relative"
@@ -98,9 +97,7 @@ const DuckCard = () => (
           fontFamily="label"
           fontSize="sm"
           fontWeight="600"
-          letterSpacing="0.22em"
-          textTransform="uppercase"
-          color="fg"
+                    color="fg"
         >
           The Rubber Duck
         </Text>
@@ -112,11 +109,13 @@ const DuckCard = () => (
 
 const About = () => {
   return (
-    <Box as="section" id="about" py="var(--section-gap)">
+    <Box as="section" my="auto" pt="var(--section-gap)" pb="var(--bar-space)">
       <Container>
-        <SectionHeader index="IX" label="The Hermit" title="About Me" />
+        <Box mb={{ base: "8", md: "4" }}>
+          <SectionHeader lesson="01" title="About Me" />
+        </Box>
 
-        {/* Card 0 beside the introduction */}
+        {/* The duck card beside the introduction */}
         <Grid
           templateColumns={{ base: "1fr", md: "auto 1fr" }}
           gap={{ base: "12", md: "16", lg: "24" }}
@@ -126,15 +125,15 @@ const About = () => {
             <Text
               fontFamily="heading"
               fontSize={{ base: "2xl", md: "3xl" }}
-              fontWeight="500"
-              lineHeight="1.2"
+              fontWeight="800"
+              lineHeight="1.35"
               letterSpacing="tight"
               color="fg"
               textWrap="balance"
             >
               I&apos;m Mario Nursalim. Most people call me Mario or Mar, though
               a few somehow ended up calling me{" "}
-              <Box as="span" color="brandHi" fontStyle="italic">
+              <Box as="span" color="brandHi">
                 io
               </Box>{" "}
               (yo).
@@ -156,42 +155,31 @@ const About = () => {
           </Box>
         </Grid>
 
-        {/* What I do, skills, then schooling, each running the full width */}
-        <Stack gap="14" mt={{ base: "16", md: "24" }}>
-          <Part title="What I do">
-            <Text textStyle="lead" maxW="40rem" mb="10">
-              I build mobile-first applications, with a focus on creating
-              interfaces that feel intuitive, responsive, and practical to use.
-            </Text>
-            <Projects />
-          </Part>
-
+        {/* Skills, then schooling, each running the full width */}
+        <Stack gap="14" mt={{ base: "6", md: "4" }}>
           <Part title="Field of expertise">
             <Expertise />
           </Part>
 
           <Part title="Education">
             <Flex
-              position="relative"
+              layerStyle="card"
               overflow="hidden"
               direction={{ base: "column", sm: "row" }}
               align={{ base: "flex-start", sm: "center" }}
               gap={{ base: "5", sm: "10", md: "14" }}
               p={{ base: "6", sm: "8" }}
-              borderColor="brandLine"
             >
               <CardCorners inset="16px" />
               <Box flexShrink={0}>
                 <Text
                   aria-hidden="true"
                   fontFamily="heading"
-                  fontWeight="500"
+                  fontWeight="900"
                   fontSize="clamp(3.5rem, 6vw, 5.5rem)"
                   lineHeight="1.2"
                   letterSpacing="tighter"
-                  bgImage="linear-gradient(180deg, #eaf0fd, #7fb2ff)"
-                  bgClip="text"
-                  color="transparent"
+                  color="brandHi"
                 >
                   3.84
                 </Text>

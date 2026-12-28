@@ -1,39 +1,41 @@
 import React, { ReactNode } from "react";
-import { Box, Flex, Heading, Stack, Text } from "@chakra-ui/react";
+import { Box, Heading, Stack, Text } from "@chakra-ui/react";
 
-import { Sparkle } from "./Ornaments";
+import { SocialsRow } from "./Socials";
 
-// Each section is introduced like a drawn card: its arcana number and name.
+// Each section opens with a tilted lesson tag, numbered on from the hero's.
 interface SectionHeaderProps {
-  index: string;
-  label: string;
+  lesson: string;
   title: ReactNode;
   id?: string;
   children?: ReactNode;
 }
 
-const SectionHeader = ({
-  index,
-  label,
-  title,
-  id,
-  children,
-}: SectionHeaderProps) => {
+const SectionHeader = ({ lesson, title, id, children }: SectionHeaderProps) => {
   return (
-    <Stack gap="5" maxW="40rem">
-      <Flex align="center" gap="3" textStyle="eyebrow">
-        <Text as="span" color="fg">
-          {index}
+    <Stack gap="4" position="relative">
+      <SocialsRow hideFrom="xl" position="absolute" top="-1" right="1" />
+      <Box>
+        <Text
+          as="span"
+          display="inline-block"
+          px="4"
+          borderRadius="full"
+          bg="brand"
+          color="white"
+          fontSize="sm"
+          fontWeight="800"
+          lineHeight="30px"
+          transform="rotate(-3deg)"
+          boxShadow="0 4px 0 {colors.accent}"
+        >
+          Lesson:{lesson}
         </Text>
-        <Box w="6" h="1px" bg="brandLine" />
-        <Sparkle size={8} />
-        <Box w="6" h="1px" bg="brandLine" />
-        <Text as="span">{label}</Text>
-      </Flex>
+      </Box>
       <Heading as="h2" id={id}>
         {title}
       </Heading>
-      {children && <Text textStyle="lead">{children}</Text>}
+      {children && <Text textStyle="lead" maxW="52rem">{children}</Text>}
     </Stack>
   );
 };

@@ -59,7 +59,7 @@ const Details: React.FC<DetailsProps> = ({
               borderRadius="full"
               borderWidth="1px"
               borderColor={i === 0 ? "brandLine" : "line"}
-              bg={i === 0 ? "brandSoft" : "whiteAlpha.50"}
+              bg={i === 0 ? "brandSoft" : "surface"}
               color={i === 0 ? "brandHi" : "fg2"}
               fontFamily="label"
               fontSize="xs"
@@ -93,7 +93,7 @@ const Details: React.FC<DetailsProps> = ({
         borderWidth="1px"
         borderColor="line"
         transform={{ md: "rotate(1.5deg)" }}
-        boxShadow="0 30px 60px -30px rgba(37, 99, 235, 0.5)"
+        boxShadow="card"
       >
         <Box asChild w="100%" h="auto" borderRadius="inner">
           <Image
@@ -111,12 +111,11 @@ const Details: React.FC<DetailsProps> = ({
 
 const Publication = () => {
   return (
-    <Box as="section" id="publications" py="var(--section-gap)">
+    <Box as="section" my="auto" pt="var(--section-gap)" pb="var(--bar-space)">
       <Container>
         <Box mb={{ base: "10", md: "14" }}>
           <SectionHeader
-            index="V"
-            label="The Hierophant"
+            lesson="04"
             title="Publications"
           />
         </Box>

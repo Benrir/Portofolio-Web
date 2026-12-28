@@ -1,150 +1,171 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { Box, chakra, Flex, Link } from "@chakra-ui/react";
+
 import {
-  Box,
-  Button,
-  chakra,
-  Container,
-  Flex,
-  IconButton,
-  Link,
-} from "@chakra-ui/react";
+  AboutIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CodeIcon,
+  ExperienceIcon,
+  HobbyIcon,
+  HomeIcon,
+  PublicationIcon,
+} from "./ui/icons";
 
-import { Link as ScrollLink } from "react-scroll";
-
-import { IoMdMenu, IoMdClose } from "react-icons/io";
-
+// `short` is used on phones, where six tabs share the width
 const sections = [
-  { to: "about", label: "About" },
-  { to: "experiences", label: "Experience" },
-  { to: "publications", label: "Publication" },
-  { to: "hobbies", label: "Hobbies" },
+  { id: "profile", label: "Home", short: "Home", Icon: HomeIcon },
+  { id: "about", label: "About", short: "About", Icon: AboutIcon },
+  { id: "projects", label: "Projects", short: "Projects", Icon: CodeIcon },
+  { id: "experiences", label: "Experience", short: "Work", Icon: ExperienceIcon },
+  { id: "publications", label: "Publication", short: "Paper", Icon: PublicationIcon },
+  { id: "hobbies", label: "Hobbies", short: "Hobby", Icon: HobbyIcon },
 ];
 
-const Navbar = () => {
-  const [navbar, setNavbar] = useState(false);
+// Turns one slide, from either end of the bar
+const StepButton = ({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) => (
+  <chakra.button
+    type="button"
+    data-step=""
+    aria-label={label}
+    // Not `disabled`, which would drop keyboard focus at either end
+    aria-disabled={disabled}
+    onClick={onClick}
+    display="flex"
+    alignItems="center"
+    justifyContent="center"
+    flexShrink={0}
+    w={{ base: "28px", md: "60px" }}
+    bg="accent"
+    color="fg"
+    fontSize="xl"
+    cursor="pointer"
+    transitionProperty="background-color"
+    transitionDuration="short"
+    _hover={{ bg: "brandLight" }}
+    _disabled={{ bg: "surface2", color: "muted", cursor: "default", opacity: 1 }}
+    _focusVisible={{
+      outline: "3px solid",
+      outlineColor: "brand",
+      outlineOffset: "-5px",
+      borderRadius: "full",
+    }}
+  >
+    {children}
+  </chakra.button>
+);
 
+interface NavbarProps {
+  active: string;
+  index: number;
+  count: number;
+  onStep: (direction: number) => void;
+}
+
+const Navbar = ({ active, index, count, onStep }: NavbarProps) => {
   return (
     <Box
-      as="header"
-      position="sticky"
-      top="0"
+      as="nav"
+      aria-label="Sections"
+      position="fixed"
       zIndex="sticky"
-      bg="rgba(6, 10, 19, 0.72)"
-      backdropFilter="blur(14px) saturate(140%)"
-      borderBottomWidth="1px"
-      borderColor="line"
+      left="50%"
+      bottom="calc(env(safe-area-inset-bottom) + 14px)"
+      transform="translateX(-50%)"
+      w="min(100% - 20px, 1160px)"
     >
-      <Container>
-        <Flex align="center" justify="space-between" gap="6" h="68px">
-          <Link
-            href="#main"
-            aria-label="Mario Nursalim, to the top"
-            display="inline-flex"
-            alignItems="center"
-            gap="2.5"
-            fontFamily="heading"
-            fontSize="2xl"
-            fontWeight="600"
-            color="fg"
-            textDecoration="none"
-            whiteSpace="nowrap"
-            _hover={{ textDecoration: "none", color: "brandHi" }}
-          >
-            Mario Nursalim
-          </Link>
-
-          <IconButton
-            hideFrom="md"
-            variant="outline"
-            size="md"
-            w="40px"
-            px="0"
-            aria-expanded={navbar}
-            aria-controls="nav-menu"
-            aria-label={navbar ? "Close menu" : "Open menu"}
-            onClick={() => setNavbar(!navbar)}
-          >
-            {navbar ? (
-              <IoMdClose size={20} aria-hidden="true" />
-            ) : (
-              <IoMdMenu size={20} aria-hidden="true" />
-            )}
-          </IconButton>
-
-          <Flex
-            as="nav"
-            id="nav-menu"
-            aria-label="Sections"
-            display={{ base: navbar ? "flex" : "none", md: "flex" }}
-            direction={{ base: "column", md: "row" }}
-            align={{ base: "stretch", md: "center" }}
-            gap={{ base: "4", md: "8" }}
-            position={{ base: "absolute", md: "static" }}
-            left="var(--gutter)"
-            right="var(--gutter)"
-            top="calc(100% + 8px)"
-            p={{ base: "4", md: "0" }}
-            borderRadius={{ base: "card", md: "0" }}
-            borderWidth={{ base: "1px", md: "0" }}
-            borderColor="line"
-            bg={{ base: "surface2", md: "transparent" }}
-            boxShadow={{ base: "card", md: "none" }}
-          >
-            <Flex
-              as="ul"
-              listStyleType="none"
-              direction={{ base: "column", md: "row" }}
-              align={{ base: "stretch", md: "center" }}
-              gap={{ base: "1", md: "1" }}
-            >
-              {sections.map((section) => (
-                <li key={section.to}>
-                  <chakra.span
-                    asChild
-                    display="block"
-                    px="3"
-                    py="2"
-                    borderRadius="full"
-                    color="fg2"
-                    fontFamily="label"
-                    fontSize={{ base: "sm", md: "xs" }}
-                    fontWeight="600"
-                    letterSpacing="0.14em"
-                    textTransform="uppercase"
-                    whiteSpace="nowrap"
-                    cursor="pointer"
-                    transitionProperty="color, background-color"
-                    transitionDuration="short"
-                    _hover={{ color: "fg", bg: "whiteAlpha.50" }}
-                    css={{
-                      "&.active": { color: "brandHi", bg: "brandSoft" },
-                    }}
-                  >
-                    <ScrollLink
-                      to={section.to}
-                      href={`#${section.to}`}
-                      smooth={true}
-                      offset={-88}
-                      duration={500}
-                      spy={true}
-                      onClick={() => setNavbar(false)}
-                    >
-                      {section.label}
-                    </ScrollLink>
-                  </chakra.span>
-                </li>
-              ))}
-            </Flex>
-            <Button asChild size="md">
-              <a href="#contact" onClick={() => setNavbar(false)}>
-                Contact me
-              </a>
-            </Button>
-          </Flex>
+      <Flex
+        overflow="hidden"
+        borderRadius={{ base: "22px", md: "full" }}
+        borderWidth="4px"
+        borderColor="brand"
+        bg="surface"
+        boxShadow="0 6px 0 {colors.accent}"
+      >
+        <StepButton
+          label="Previous slide"
+          disabled={index === 0}
+          onClick={() => onStep(-1)}
+        >
+          <ChevronLeftIcon aria-hidden="true" />
+        </StepButton>
+        <Flex as="ul" listStyleType="none" flex="1" minW="0">
+          {sections.map(({ id, label, short, Icon }) => {
+            const isActive = id === active;
+            return (
+              <Box
+                as="li"
+                key={id}
+                flex="1"
+                minW="0"
+                borderLeftWidth="2px"
+                borderColor="line"
+                _first={{ borderLeftWidth: "0" }}
+              >
+                <Link
+                  href={`#${id}`}
+                  aria-label={label}
+                  aria-current={isActive ? "true" : undefined}
+                  display="flex"
+                  flexDirection={{ base: "column", md: "row" }}
+                  alignItems="center"
+                  justifyContent="center"
+                  gap={{ base: "0.5", md: "2" }}
+                  h={{ base: "54px", md: "52px" }}
+                  bg={isActive ? "brand" : "transparent"}
+                  color={isActive ? "white" : "fg"}
+                  fontSize={{ base: "0.625rem", md: "sm", lg: "md" }}
+                  fontWeight="800"
+                  lineHeight="1.2"
+                  whiteSpace="nowrap"
+                  textDecoration="none"
+                  transitionProperty="background-color, color"
+                  transitionDuration="short"
+                  _hover={{
+                    bg: isActive ? "brand" : "brandSoft",
+                    textDecoration: "none",
+                  }}
+                  _focusVisible={{
+                    outline: "3px solid",
+                    outlineColor: "accent",
+                    outlineOffset: "-5px",
+                    borderRadius: "full",
+                  }}
+                >
+                  <Box as="span" fontSize="lg" aria-hidden="true">
+                    <Icon />
+                  </Box>
+                  <Box as="span" hideFrom="md">
+                    {short}
+                  </Box>
+                  <Box as="span" hideBelow="md">
+                    {label}
+                  </Box>
+                </Link>
+              </Box>
+            );
+          })}
         </Flex>
-      </Container>
+        <StepButton
+          label="Next slide"
+          disabled={index === count - 1}
+          onClick={() => onStep(1)}
+        >
+          <ChevronRightIcon aria-hidden="true" />
+        </StepButton>
+      </Flex>
     </Box>
   );
 };

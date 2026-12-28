@@ -8,8 +8,6 @@ import Image from "next/image";
 import SectionHeader from "./ui/SectionHeader";
 import { CardCorners, Sparkle } from "./ui/Ornaments";
 
-const numerals = ["I", "II", "III"];
-
 interface Hobby {
   title: string;
   label: string;
@@ -47,15 +45,15 @@ const HobbyCarousel = () => {
   return (
     <Box
       as="section"
-      id="hobbies"
-      py="var(--section-gap)"
+      my="auto"
+      pt="var(--section-gap)"
+      pb="var(--bar-space)"
       aria-labelledby="hobby-title"
     >
       <Container>
         <Box mb={{ base: "10", md: "14" }}>
           <SectionHeader
-            index="XIX"
-            label="The Sun"
+            lesson="05"
             id="hobby-title"
             title="Games, Manga, Music, Art, & Etc."
           >
@@ -84,17 +82,17 @@ const HobbyCarousel = () => {
                   w="100%"
                   p="2.5"
                   borderRadius="18px"
-                  borderWidth="1px"
-                  borderColor={isActive ? "brandHi" : "lineStrong"}
-                  bg="surface"
+                  borderWidth="4px"
+                  borderColor="brand"
+                  bg={isActive ? "accent" : "surface"}
                   color="fg"
                   cursor="pointer"
                   boxShadow={isActive ? "lift" : "card"}
                   transform={isActive ? "translateY(-8px)" : "none"}
-                  transitionProperty="transform, box-shadow, border-color"
+                  transitionProperty="transform, box-shadow, background-color"
                   transitionDuration="long"
                   transitionTimingFunction="out"
-                  _hover={{ borderColor: "brandHi" }}
+                  _hover={{ boxShadow: "lift" }}
                   _focusVisible={{
                     outline: "2px solid",
                     outlineColor: "brandHi",
@@ -125,9 +123,9 @@ const HobbyCarousel = () => {
                       fontFamily="label"
                       fontWeight="600"
                       fontSize="sm"
-                      color={isActive ? "brandHi" : "fg2"}
+                      color={isActive ? "fg" : "fg2"}
                     >
-                      {numerals[i]}
+                      {`0${i + 1}`}
                     </Box>
                     <Box
                       as="span"
@@ -136,7 +134,7 @@ const HobbyCarousel = () => {
                       aspectRatio="3 / 4"
                       mx="3"
                       overflow="hidden"
-                      borderRadius="999px 999px 8px 8px"
+                      borderRadius="10px"
                       bg="surface2"
                     >
                       <Image
@@ -157,12 +155,10 @@ const HobbyCarousel = () => {
                       fontFamily="label"
                       fontWeight="600"
                       fontSize="xs"
-                      letterSpacing="0.2em"
-                      textTransform="uppercase"
-                      color={isActive ? "brandHi" : "fg"}
+                      color="fg"
                     >
                       <Sparkle size={7} />
-                      The {m.kind}
+                      {m.kind}
                       <Sparkle size={7} />
                     </Box>
                   </Box>
