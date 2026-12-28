@@ -9,7 +9,6 @@ import { Star, sticker, stickerText } from "./ui/Ornaments";
 import { PaintedLetter, PaintedLetters } from "./ui/PaintedLetters";
 import Socials from "./ui/Socials";
 import {
-  bubbleCard,
   BubbleTail,
   CardTab,
   gridPaper,
@@ -272,10 +271,8 @@ const Education = () => (
 const Workplace = () => (
   <Link
     href="#experiences"
-    {...bubbleCard}
+    {...tabCard}
     display="block"
-    h={{ base: "140px", md: "clamp(104px, 18svh, 220px)" }}
-    css={{ [shortWindow]: { height: "clamp(80px, 30svh - 118px, 112px)" } }}
     transitionProperty="transform"
     transitionDuration="short"
     _hover={{
@@ -284,49 +281,29 @@ const Workplace = () => (
       textDecoration: "none",
     }}
   >
-    <Flex
-      direction="column"
+    <CardTab side="right" highlight>Now working at</CardTab>
+    <Box
       position="relative"
-      h="100%"
-      overflow="hidden"
-      borderRadius="25px"
+      h={{ base: "44px", md: "clamp(32px, 5.5svh, 56px)" }}
+      css={{ [shortWindow]: { height: "clamp(20px, 30svh - 178px, 28px)" } }}
     >
-      <Text
-        position="absolute"
-        top="0"
-        left="0"
-        pl="5"
-        pr="4"
-        borderBottomRightRadius="14px"
-        bg="accent"
-        fontSize="sm"
-        fontWeight="800"
-        lineHeight="28px"
-      >
-        Now working at
-      </Text>
-      <Box position="relative" flex="1" minH="0" mt="9" mb="3" mx="5">
-        <Image
-          src="/mayora-logo.svg"
-          alt="PT Mayora Indah Tbk"
-          fill
-          style={{ objectFit: "contain" }}
-        />
-      </Box>
-      <Text
-        px="5"
-        py="1.5"
-        bg="brand"
-        color="white"
-        fontSize="sm"
-        fontWeight="700"
-        lineHeight="1.3"
-        // Already said under the name at the top of the panel
-        css={{ [shortWindow]: { display: "none" } }}
-      >
-        Application Developer
-      </Text>
-    </Flex>
+      <Image
+        src="/mayora-logo.svg"
+        alt=""
+        fill
+        style={{ objectFit: "contain" }}
+      />
+    </Box>
+    <Text
+      mt="1"
+      fontSize="sm"
+      fontWeight="700"
+      lineHeight="1.3"
+      textAlign="center"
+      color="fg"
+    >
+      PT Mayora Indah Tbk
+    </Text>
   </Link>
 );
 

@@ -43,10 +43,10 @@ const tailPlaces = {
     right: { base: "40px", md: "auto" },
     transform: { base: "rotate(-90deg) scaleY(-1)", md: "none" },
   },
-  // Further in on phones, clear of the next bubble's tail
+  // Clear of the next card's title, on its right
   bottom: {
     top: "calc(100% - 5px)",
-    right: { base: "110px", md: "48px" },
+    right: "180px",
     transform: "rotate(90deg)",
   },
 } as const;
@@ -89,15 +89,24 @@ export const BubbleTail = ({
   </chakra.svg>
 );
 
-export const CardTab = ({ children }: { children: ReactNode }) => (
+export const CardTab = ({
+  side = "left",
+  highlight,
+  children,
+}: {
+  side?: "left" | "right";
+  // Orange instead of black
+  highlight?: boolean;
+  children: ReactNode;
+}) => (
   <Text
     position="absolute"
     top="-4"
-    left="5"
+    {...{ [side]: "5" }}
     px="4"
     borderRadius="10px 10px 4px 4px"
-    bg="brand"
-    color="white"
+    bg={highlight ? "accent" : "brand"}
+    color={highlight ? "fg" : "white"}
     fontSize="sm"
     fontWeight="800"
     lineHeight="28px"
