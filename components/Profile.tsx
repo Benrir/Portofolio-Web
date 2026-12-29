@@ -1,10 +1,11 @@
 import Image from "next/image";
 
 import React, { ReactNode } from "react";
-import { Box, chakra, Flex, Heading, Link, Text } from "@chakra-ui/react";
+import { Box, chakra, Flex, Grid, Heading, Link, Text } from "@chakra-ui/react";
 
-import { projectCount, showWork } from "./Projects";
-import { skills } from "./skills";
+import { intro } from "./About";
+import { projectCount } from "./Projects";
+import { skillGroups, skills } from "./skills";
 import { Star, sticker, stickerText } from "./ui/Ornaments";
 import { PaintedLetter, PaintedLetters } from "./ui/PaintedLetters";
 import Socials from "./ui/Socials";
@@ -268,92 +269,97 @@ const Education = () => (
   </Box>
 );
 
-const Workplace = () => (
-  <Link
-    href="#experiences"
-    {...tabCard}
-    display="block"
-    transitionProperty="transform"
-    transitionDuration="short"
-    _hover={{
-      color: "fg",
-      transform: "rotate(0deg) scale(1.02)",
-      textDecoration: "none",
-    }}
-  >
-    <CardTab side="right" highlight>Now working at</CardTab>
-    <Box
-      position="relative"
-      h={{ base: "44px", md: "clamp(32px, 5.5svh, 56px)" }}
-      css={{ [shortWindow]: { height: "clamp(20px, 30svh - 178px, 28px)" } }}
-    >
-      <Image
-        src="/mayora-logo.svg"
-        alt=""
-        fill
-        style={{ objectFit: "contain" }}
-      />
-    </Box>
+// What the panel has room for: short windows get the skills as logos only, and the
+// longer texts come in as the window grows. Phones, which scroll, show it all.
+const upTo = (height: number, width?: string) =>
+  `@media (min-width: 60rem) and (max-height: ${height}px)` +
+  (width ? ` and (max-width: ${width})` : "");
+const hidden = { display: "none" };
+const largeLogos = {
+  fontSize: "20px",
+  gridTemplateColumns: "repeat(9, auto)",
+};
+
+const AboutMe = () => (
+  <Box fontSize={{ base: "sm", md: "xs" }} lineHeight="1.45">
+    <Heading as="h2" fontSize="lg" lineHeight="1.2">
+      About me //
+    </Heading>
     <Text
-      mt="1"
-      fontSize="sm"
-      fontWeight="700"
-      lineHeight="1.3"
-      textAlign="center"
+      mt="1.5"
+      fontSize={{ base: "md", md: "13px", "2xl": "md" }}
+      fontWeight="800"
+      lineHeight="1.35"
       color="fg"
     >
-      PT Mayora Indah Tbk
+      {intro.lead}
     </Text>
-  </Link>
-);
+    <Text
+      mt="2"
+      css={{ [upTo(859)]: hidden, [upTo(959, "87rem")]: hidden }}
+    >
+      {intro.job}
+    </Text>
+    <Text
+      mt="2"
+      css={{ [upTo(899)]: hidden, [upTo(1099, "79.99rem")]: hidden }}
+    >
+      {intro.likes}
+    </Text>
 
-const notableWork = [
-  "Warehouse Management System",
-  "Career Management System",
-  "MyCosmo",
-];
-
-const NotableWork = () => (
-  <Link
-    href="#projects"
-    onClick={showWork}
-    {...tabCard}
-    display="block"
-    color="fg"
-    transitionProperty="transform"
-    transitionDuration="short"
-    _hover={{
-      color: "fg",
-      transform: "rotate(0deg) scale(1.02)",
-      textDecoration: "none",
-    }}
-  >
-    <BubbleTail />
-    <CardTab>Notable work</CardTab>
-    <Flex align="center" gap="3">
-      {/* The narrowest panel only has room for the names */}
-      <Box
-        flexShrink={0}
-        display={{ md: "none", lg: "block" }}
-        color="brand"
-        fontSize="3xl"
-      >
-        <CodeIcon aria-hidden="true" />
-      </Box>
-      <Box
-        as="ul"
-        listStyleType="none"
-        fontSize={{ base: "sm", md: "xs", xl: "sm" }}
-        fontWeight="700"
-        lineHeight="1.5"
-        whiteSpace="nowrap"
-      >
-        {notableWork.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </Box>
+    <Flex align="center" gap="3" mt="3">
+      <Heading as="h3" fontSize="lg" lineHeight="1.2" whiteSpace="nowrap">
+        {Object.keys(skills).length} skills
+      </Heading>
+      <Box flex="1" h="3px" bg="brand" />
     </Flex>
-  </Link>
+    {/* A line for each group, with the names in a column of their own */}
+    <Box
+      mt="1"
+      css={{ [upTo(799)]: hidden, [upTo(899, "79.99rem")]: hidden }}
+    >
+      {skillGroups.map(({ label, names }) => (
+        <Grid
+          key={label}
+          templateColumns={{ base: "96px 1fr", md: "80px 1fr" }}
+          columnGap="3"
+          alignItems="baseline"
+          py={{ base: "2", md: "1" }}
+          borderBottomWidth="1px"
+          borderColor="line"
+          lineHeight="1.4"
+        >
+          <Heading as="h4" fontSize="inherit" fontWeight="800" lineHeight="1.4">
+            {label}
+          </Heading>
+          <Text>{names.join(", ")}</Text>
+        </Grid>
+      ))}
+    </Box>
+    {/* On one line in wide windows, and larger where they stand in for the
+        names */}
+    <Grid
+      role="img"
+      aria-label={Object.keys(skills).join(", ")}
+      templateColumns={{ base: "repeat(9, auto)", xl: "repeat(17, auto)" }}
+      justifyContent="space-between"
+      rowGap="2"
+      mt={{ base: "4", md: "2.5" }}
+      color="brand"
+      fontSize={{ base: "xl", md: "14px", "2xl": "16px" }}
+      css={{
+        [upTo(799)]: largeLogos,
+        [upTo(899, "79.99rem")]: largeLogos,
+      }}
+    >
+      {skillGroups
+        .flatMap(({ names }) => names)
+        .map((name) => {
+          const { Icon } = skills[name];
+          return <Icon key={name} />;
+        })}
+    </Grid>
+  </Box>
 );
 
 const Counter = ({
@@ -554,8 +560,7 @@ const Profile = () => {
           css={{ [shortWindow]: { gap: "14px" } }}
         >
           <Education />
-          <Workplace />
-          <NotableWork />
+          <AboutMe />
         </Flex>
       </Box>
       <Scene />

@@ -5,7 +5,7 @@ import { Box, chakra, Flex, Link } from "@chakra-ui/react";
 
 import { projectCount } from "./Projects";
 import {
-  AboutIcon,
+  // AboutIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CodeIcon,
@@ -24,10 +24,11 @@ interface Section {
   badge?: number;
 }
 
-// `short` is used on phones, where six tabs share the width
+// `short` is used on phones, where the tabs share the width
 const sections: Section[] = [
   { id: "profile", label: "Home", short: "Home", Icon: HomeIcon },
-  { id: "about", label: "About", short: "About", Icon: AboutIcon },
+  // Hidden along with its slide in app/page.tsx
+  // { id: "about", label: "About", short: "About", Icon: AboutIcon },
   {
     id: "projects",
     label: "Projects",

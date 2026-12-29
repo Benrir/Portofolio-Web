@@ -66,3 +66,13 @@ export const skills = {
 } satisfies Record<string, Skill>;
 
 export type SkillName = keyof typeof skills;
+
+export const skillGroups: { label: string; names: SkillName[] }[] = [
+  {
+    label: "Languages",
+    names: ["Dart", "JavaScript", "SQL", "TypeScript", "Java", "Python"],
+  },
+  { label: "Frameworks", names: ["Flutter", "React", "Next.js", "Node.js"] },
+  { label: "Databases", names: ["PostgreSQL", "Oracle", "MySQL"] },
+  { label: "Tools", names: ["DBeaver", "Postman", "GitHub", "Figma"] },
+];
